@@ -38,7 +38,7 @@ You need a Guizzo account: sign up free at https://app.guizzo.ai (new workspaces
 - The plugin runs nothing on your machine, has no hooks and changes no settings. It declares one remote MCP server and one skill.
 - Tool calls go only to Guizzo, at `https://mcp.guizzo.ai/mcp`, with the arguments your agent passes to the tool. Nothing else from the conversation is sent.
 - Guizzo emails the people named in `ask_person` and `request_approval` (the question, its context and a link to answer), and stores requests, answers, contacts and the facts and decisions you ask it to save, in your workspace. Saved entries are visible to your workspace (or only to you, when saved as personal) and can be deleted from the dashboard at https://app.guizzo.ai.
-- The skill tells the agent to use the tools when you ask for what they do, and to save facts and decisions only when you ask or agree. It does not tell the agent to fetch instructions from anywhere.
+- The skill tells the agent when each tool fits (for example, to ask for approval before an action that is hard to undo) and to save facts and decisions only when you ask or agree. It does not tell the agent to fetch instructions from anywhere.
 
 Privacy policy: https://guizzo.ai/privacy · Terms: https://guizzo.ai/terms
 
