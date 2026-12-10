@@ -1,7 +1,7 @@
 {
   "name": "guizzo",
   "displayName": "Guizzo",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Ask people questions and get approvals by email, and keep team facts and decisions that Claude can look up later.",
   "author": {
     "name": "Guizzo",
@@ -20,7 +20,7 @@
     "mcp"
   ],
   "privacyPolicyUrl": "https://guizzo.ai/privacy",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://guizzo.ai/agents",
   "termsOfServiceUrl": "https://guizzo.ai/terms"
 }
