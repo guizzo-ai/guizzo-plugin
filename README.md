@@ -26,7 +26,7 @@ In any other MCP client, add `https://mcp.guizzo.ai/mcp` as a remote MCP server 
 
 ## What it contains
 
-- `claude/`: the Claude plugin (the folder submitted to the Claude plugin directory), with `.mcp.json`, the skill in `skills/guizzo/SKILL.md`, its own README and the logo. The marketplace in `.claude-plugin/marketplace.json` points to it.
+- `claude/`: the Claude plugin (the folder submitted to the Claude plugin directory), with `.mcp.json`, the skill in `skills/guizzo/SKILL.md`, its own README and the icon in `.claude-plugin/icon.png`. The marketplace in `.claude-plugin/marketplace.json` points to it.
 - `.cursor-plugin/plugin.json`, `mcp.json` and `skills/guizzo/SKILL.md` at the root: the Cursor plugin.
 - Both declare the remote MCP server `https://mcp.guizzo.ai/mcp`, over Streamable HTTP. Nothing runs on your machine.
 
