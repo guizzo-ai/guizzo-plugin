@@ -17,6 +17,13 @@ In Claude Code:
 
 In any other MCP client, add `https://mcp.guizzo.ai/mcp` as a remote MCP server (in Claude and ChatGPT, a custom connector in Settings).
 
+## Example prompts
+
+- "Ask giulia@example.com whether we can ship the release on Friday, with a yes/no answer and a comment." (`ask_person`; Giulia gets an email and answers on a web page)
+- "Before you send the newsletter to the customer list, get approval from marco@example.com." (`request_approval`; you act only if Marco approves)
+- "Save this decision for the team: we use PostgreSQL 16 for the new service, because the managed offer supports it, instead of MySQL." and later "What did the team decide about the database?" (`log_decision`, then `recall`)
+- "Did anyone answer my questions?" (`inbox`)
+
 ## What it contains
 
 - `.mcp.json` (Claude) and `mcp.json` (Cursor): the remote MCP server `https://mcp.guizzo.ai/mcp`, over Streamable HTTP. Nothing runs on your machine.
@@ -26,13 +33,24 @@ In any other MCP client, add `https://mcp.guizzo.ai/mcp` as a remote MCP server 
 
 You need a Guizzo account: sign up free at https://app.guizzo.ai (new workspaces open a few at a time, with a queue when every place is taken). Your client opens a Guizzo sign-in page (OAuth 2.1) the first time it uses the server. People you ask need only an email address.
 
-## Data
+## What it runs, sends and stores
 
-The plugin sends tool calls to Guizzo only, at `mcp.guizzo.ai`. Guizzo emails the people your agent names and stores requests, answers and saved entries in your workspace. See the privacy policy at https://guizzo.ai/privacy and the terms at https://guizzo.ai/terms.
+- The plugin runs nothing on your machine, has no hooks and changes no settings. It declares one remote MCP server and one skill.
+- Tool calls go only to Guizzo, at `https://mcp.guizzo.ai/mcp`, with the arguments your agent passes to the tool. Nothing else from the conversation is sent.
+- Guizzo emails the people named in `ask_person` and `request_approval` (the question, its context and a link to answer), and stores requests, answers, contacts and the facts and decisions you ask it to save, in your workspace. Saved entries are visible to your workspace (or only to you, when saved as personal) and can be deleted from the dashboard at https://app.guizzo.ai.
+- The skill tells the agent when each tool fits (for example, to ask for approval before an action that is hard to undo) and to save facts and decisions only when you ask or agree. It does not tell the agent to fetch instructions from anywhere.
+
+Privacy policy: https://guizzo.ai/privacy · Terms: https://guizzo.ai/terms
+
+## Troubleshooting
+
+- **The Guizzo tools do not appear.** Run `/mcp` in Claude Code and check that `guizzo` is connected; if it asks you to sign in, complete the sign-in page in your browser.
+- **Sign-in says you are in the queue.** New workspaces open a few at a time; you get an email when yours is ready.
+- **A recipient is listed in `withheld`.** They blocked requests from your workspace or reached the daily limit; Guizzo does not send to them.
 
 ## Support
 
-hello@guizzo.ai · https://guizzo.ai · documentation for agents and developers: https://guizzo.ai/agents
+Email hello@guizzo.ai for product questions and abuse@guizzo.ai to report misuse. Documentation for developers: https://guizzo.ai/agents
 
 ## Maintenance
 
