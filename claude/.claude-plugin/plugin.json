@@ -1,8 +1,8 @@
 {
   "name": "guizzo",
   "displayName": "Guizzo",
-  "version": "1.0.4",
-  "description": "Ask people questions and get approvals by email from your agent, and keep team facts and decisions every agent can recall.",
+  "version": "1.0.5",
+  "description": "Ask people questions and get approvals by email, and keep team facts and decisions that Claude can look up later.",
   "author": {
     "name": "Guizzo",
     "email": "hello@guizzo.ai",
@@ -20,7 +20,7 @@
     "mcp"
   ],
   "privacyPolicyUrl": "https://guizzo.ai/privacy",
-  "icon": "./assets/logo.svg",
+  "icon": "./assets/logo.png",
   "documentationUrl": "https://guizzo.ai/agents",
   "termsOfServiceUrl": "https://guizzo.ai/terms"
 }

@@ -26,8 +26,9 @@ In any other MCP client, add `https://mcp.guizzo.ai/mcp` as a remote MCP server 
 
 ## What it contains
 
-- `.mcp.json` (Claude) and `mcp.json` (Cursor): the remote MCP server `https://mcp.guizzo.ai/mcp`, over Streamable HTTP. Nothing runs on your machine.
-- `skills/guizzo/SKILL.md`: when to use each tool and the rules for messages to people.
+- `claude/`: the Claude plugin (the folder submitted to the Claude plugin directory), with `.mcp.json`, the skill in `skills/guizzo/SKILL.md`, its own README and the logo. The marketplace in `.claude-plugin/marketplace.json` points to it.
+- `.cursor-plugin/plugin.json`, `mcp.json` and `skills/guizzo/SKILL.md` at the root: the Cursor plugin.
+- Both declare the remote MCP server `https://mcp.guizzo.ai/mcp`, over Streamable HTTP. Nothing runs on your machine.
 
 ## Requirements and sign-in
 
@@ -54,4 +55,4 @@ Email hello@guizzo.ai for product questions and abuse@guizzo.ai to report misuse
 
 ## Maintenance
 
-`skills/guizzo/SKILL.md` is a copy of https://guizzo.ai/SKILL.md, which is kept in step with the server's tools. Copy it again when the tools change, and raise `version` in both `plugin.json` files with every release.
+`skills/guizzo/SKILL.md` (Cursor) is a copy of https://guizzo.ai/SKILL.md, which is kept in step with the server's tools. `claude/skills/guizzo/SKILL.md` is the same skill with no web addresses, no setup steps and no file names, because the Claude directory's automated review refuses them in a plugin's files; `claude/README.md` follows the same rule (web addresses only in its last section). Update both copies when the tools change, and raise `version` in both `plugin.json` files with every release.
